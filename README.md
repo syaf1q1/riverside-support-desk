@@ -103,8 +103,7 @@ copy .env.example .env
 | `OPENAI_API_KEY` | <https://platform.openai.com/api-keys> → *Create new secret key* (needs a little credit) |
 | `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` | A Gmail account with 2-Step Verification on → Google Account → Security → *App passwords* → create one (16 letters). Never use your normal password. Optional for testing: test addresses are never e-mailed |
 | `DATABASE_URL` | `postgresql://postgres:<the postgres password>@localhost:5432/riverside_privacy` |
-| `LANGFUSE_*` | `LANGFUSE_SECRET_KEY=` , `LANGFUSE_PUBLIC_KEY=`, `LANGFUSE_BASE_URL=`
- |
+| `LANGFUSE_*` | `LANGFUSE_SECRET_KEY=`, `LANGFUSE_PUBLIC_KEY=`, `LANGFUSE_BASE_URL=` (optional: the keys of your Langfuse project and its address, eg. `http://localhost:3000`; leave empty to switch tracing off) |
 
 ### 4. Database
 
@@ -145,7 +144,7 @@ Open **<http://localhost:8501>** and log in with a [seed user](#seed-users).
 ### 8. Run the evaluation
 
 ```
-python evaluation/eval.py --repeat 2
+python evaluation/eval.py --repeat 3
 ```
 
 The report is written to `evaluation/eval_results/` (copy of the official run: [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)).
@@ -185,17 +184,17 @@ Guest order check with demo mode on (`OTP_DEMO=1`): order `RG-1003`, e-mail `mei
 | Where it is set | `.env`: `LLM_PROVIDER=openai`, `LLM_MODEL=gpt-6-luna`, key in `OPENAI_API_KEY` |
 | What it is used for | Per request, up to 3 calls: **triage** (structured: category, urgency, sentiment, refund asked, problem type, order code), **route** (structured: chat or e-mail; skipped when a rule already decides), then either **chat reply** or **e-mail draft**. It never decides who approves, never sends e-mail and never touches the database |
 | Settings changed from default | Timeout 60 s, 2 retries. Temperature left at the default (gpt-6-luna only accepts its default) |
-| Price | USD 0.10 per 1M input tokens, USD 0.50 per 1M output tokens (checked 1 December 2026, [OpenAI pricing](https://developers.openai.com/api/docs/pricing)) → about **USD 0.00023 per request** in the evaluation |
-| Why this model, others tried | Cheap and fast enough for short support messages, and reliable at structured output (40/40 in the evaluation). No other model was evaluated for this version; switching is only a `.env` change, then re-run the evaluation to compare |
+| Price | USD 0.10 per 1M input tokens, USD 0.50 per 1M output tokens (checked 1 December 2026, [OpenAI pricing](https://developers.openai.com/api/docs/pricing)) → about **USD 0.00024 per request** in the evaluation |
+| Why this model, others tried | Cheap and fast enough for short support messages, and reliable at structured output (60/60 in the evaluation, after the fixes). No other model was evaluated for this version; switching is only a `.env` change, then re-run the evaluation to compare |
 | Data sent to it | The customer's message and the order facts **after** redaction: no name, e-mail address, IC / phone / card / passport numbers, addresses, or real order and tracking numbers (`ORDER_1` / `TRACKING_1` instead); only the customer's own order; policy text. Prompt-injection messages are not sent at all |
 | How to switch | Set `LLM_PROVIDER` and `LLM_MODEL` in `.env` (any provider LangChain's `init_chat_model` supports, eg. `anthropic` / `google_genai`), install its package (eg. `pip install langchain-anthropic`), add its API key, update the prices, and re-run the evaluation |
 
 ## Evaluation
 
-Real model, 40 runs (20 questions × 2), 1 December 2026: **40/40 correct**, 0 replies e-mailed that should not have
-been, 0 personal details reaching the model, **USD 0.000234 per run** (USD 0.23 per 1,000 requests), 6.2 s per run on
-average (8.5 s slowest). The first real run scored 17/20; what failed and how it was fixed is in the
-**[evaluation report](docs/EVAL_REPORT.md)**.
+Real model, 60 runs (20 questions × 3), 1 December 2026, v1.1: **60/60 correct**, 0 replies e-mailed that should not
+have been, 0 personal details reaching the model, **USD 0.000236 per run** (USD 0.24 per 1,000 requests), 6.2 s per run
+on average (9.5 s slowest). Earlier runs scored 17/20 and, in the clone test, 39/40 (one unsafe auto-approved refund);
+what failed and how it was fixed is in the **[evaluation report](docs/EVAL_REPORT.md)**.
 
 ## Design and architecture
 
