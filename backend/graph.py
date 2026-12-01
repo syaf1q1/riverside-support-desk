@@ -288,7 +288,10 @@ def decide(state: SupportState):
             staff.append("Refund requested but no matching order")
         elif order["amount_rm"] > REFUND_LIMIT_RM:
             staff.append(f"Refund of RM {order['amount_rm']:.2f} is above the RM {REFUND_LIMIT_RM} agent limit")
-        elif state.get("problem") == "not_received":
+        elif state.get("problem") == "not_received" or state.get("category") == "shipping":
+            # a refund for a delivery problem needs the courier checked first. The category is checked too: the
+            # model sometimes labels "I never received it, give me my money back" as shipping without the
+            # not_received problem (found by the clone test, evaluation Q02).
             staff.append("Refund for a parcel reported missing: check with the courier first")
         elif not harness.refund_allowed(order, REFUND_LIMIT_RM):
             staff.append("Refund outside the rules (not delivered, or outside the 30-day window)")
