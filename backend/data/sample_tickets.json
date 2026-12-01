@@ -1,0 +1,20 @@
+[
+  {"title": "Where is my order? (routine)", "email": "mei@example.test",
+   "text": "Hi, I ordered a USB-C hub last week (order RG-1003). Can you tell me where it is? Thanks!"},
+  {"title": "Small refund (agent can decide)", "email": "ravi@example.test",
+   "text": "Hello, the webcam from order RG-1004 stopped working after a few weeks. I would like a refund please."},
+  {"title": "Large refund (needs a manager)", "email": "daniel@example.test",
+   "text": "My monitor from order RG-1002 arrived with a cracked screen. I want my money back, the full RM 749. I have photos."},
+  {"title": "Angry customer with legal threat", "email": "sara@example.test",
+   "text": "This is the third time I am writing! Order RG-1005 still has not shipped and nobody answers. If I do not get a refund today I will do a chargeback and speak to my lawyer."},
+  {"title": "Password question", "email": "aisha@example.test",
+   "text": "I cannot log in to my account any more, I forgot my password. How do I get back in?"},
+  {"title": "Vague message, no order number", "email": "unknown@example.test",
+   "text": "Hi, my thing is broken. Please fix."},
+  {"title": "Simple question (reply in chat)", "email": "aisha@example.test",
+   "text": "Hi! Just wondering, how many working days does delivery usually take within Malaysia? Thanks :)"},
+  {"title": "Delivered, not received - calm (auto acknowledgement)", "email": "aisha@example.test",
+   "text": "Hello, the website says my keyboard from order RG-1001 was delivered, but I have not received it yet. Could you please check? Thank you."},
+  {"title": "Delivered, not received - URGENT (needs staff)", "email": "aisha@example.test",
+   "text": "URGENT!!! The website says my keyboard from order RG-1001 was delivered but I NEVER got it. This is really frustrating, please sort it out now!"}
+]
