@@ -1,0 +1,28 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+.streamlit/secrets.toml
+
+# local data and leftovers
+_archive/
+*.db
+*.sqlite3
+*.dump
+backups/
+
+# evaluation runs (the report is copied to docs/EVAL_REPORT.md)
+evaluation/eval_results/
+
+# Python / tools
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.claude/

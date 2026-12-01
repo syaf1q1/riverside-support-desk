@@ -1,0 +1,16 @@
+# Python 3.13 (tested with 3.13.18). Install with:  pip install -r requirements.txt
+streamlit==1.67.0
+langgraph==1.2.20
+langgraph-checkpoint==4.3.1
+langgraph-checkpoint-postgres==3.2.1
+langchain==1.3.18
+langchain-core==1.7.7
+langchain-openai==1.7.4
+openai==2.54.0
+pydantic==2.13.5
+psycopg[binary]==3.3.8
+psycopg-binary==3.3.8
+psycopg-pool==3.3.3
+python-dotenv==1.2.4
+# optional: tracing of each agent run in a Langfuse server (leave the LANGFUSE_* keys empty to switch it off)
+langfuse==3.15.0

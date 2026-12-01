@@ -1,0 +1,7 @@
+[browser]
+# do not send usage statistics to Streamlit
+gatherUsageStats = false
+
+[server]
+port = 8501
+headless = false

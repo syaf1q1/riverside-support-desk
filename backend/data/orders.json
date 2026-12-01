@@ -1,0 +1,7 @@
+[
+  {"order_id": "RG-1001", "customer_name": "Aisha Rahman", "customer_email": "aisha@example.test", "item": "Wireless Keyboard", "amount_rm": 89.00, "status": "delivered", "ordered_days_ago": 24, "delivered_days_ago": 20},
+  {"order_id": "RG-1002", "customer_name": "Daniel Lim", "customer_email": "daniel@example.test", "item": "27-inch Monitor", "amount_rm": 749.00, "status": "delivered", "ordered_days_ago": 13, "delivered_days_ago": 8},
+  {"order_id": "RG-1003", "customer_name": "Mei Ling Tan", "customer_email": "mei@example.test", "item": "USB-C Hub", "amount_rm": 129.00, "status": "shipped", "ordered_days_ago": 4, "delivered_days_ago": null, "tracking": "MYPOST-55821"},
+  {"order_id": "RG-1004", "customer_name": "Ravi Kumar", "customer_email": "ravi@example.test", "item": "Webcam", "amount_rm": 65.00, "status": "delivered", "ordered_days_ago": 17, "delivered_days_ago": 12},
+  {"order_id": "RG-1005", "customer_name": "Sara Ahmad", "customer_email": "sara@example.test", "item": "Laptop Stand", "amount_rm": 55.00, "status": "processing", "ordered_days_ago": 6, "delivered_days_ago": null}
+]
