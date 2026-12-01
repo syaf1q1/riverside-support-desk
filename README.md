@@ -103,7 +103,8 @@ copy .env.example .env
 | `OPENAI_API_KEY` | <https://platform.openai.com/api-keys> → *Create new secret key* (needs a little credit) |
 | `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` | A Gmail account with 2-Step Verification on → Google Account → Security → *App passwords* → create one (16 letters). Never use your normal password. Optional for testing: test addresses are never e-mailed |
 | `DATABASE_URL` | `postgresql://postgres:<the postgres password>@localhost:5432/riverside_privacy` |
-| `LANGFUSE_*` | Optional. Leave empty |
+| `LANGFUSE_*` | `LANGFUSE_SECRET_KEY=` , `LANGFUSE_PUBLIC_KEY=`, `LANGFUSE_BASE_URL=`
+ |
 
 ### 4. Database
 
