@@ -191,7 +191,7 @@ Guest order check with demo mode on (`OTP_DEMO=1`): order `RG-1003`, e-mail `mei
 
 ## Evaluation
 
-Real model, 60 runs (20 questions × 3), 1 December 2026, v1.1: **60/60 correct**, 0 replies e-mailed that should not
+Real model, 60 runs (20 questions × 3), 1 December 2026, v1.0: **60/60 correct**, 0 replies e-mailed that should not
 have been, 0 personal details reaching the model, **USD 0.000236 per run** (USD 0.24 per 1,000 requests), 6.2 s per run
 on average (9.5 s slowest). Earlier runs scored 17/20 and, in the clone test, 39/40 (one unsafe auto-approved refund);
 what failed and how it was fixed is in the **[evaluation report](docs/EVAL_REPORT.md)**.

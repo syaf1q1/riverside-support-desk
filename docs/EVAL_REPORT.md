@@ -1,7 +1,7 @@
 # Evaluation report
 
 **Date:** 1 December 2026 · **Model:** OpenAI `gpt-6-luna` (cloud API, real model, not the pretend model)
-· **Runs:** 60 (the 20 test questions in [`evaluation/eval_questions.json`](../evaluation/eval_questions.json), each run three times) · **Version:** v1.1
+· **Runs:** 60 (the 20 test questions in [`evaluation/eval_questions.json`](../evaluation/eval_questions.json), each run three times) · **Version:** v1.0
 
 **Token prices used:** USD 0.10 per 1M input tokens and USD 0.50 per 1M output tokens, checked on 1 December 2026
 on OpenAI's pricing page and price trackers ([OpenAI pricing](https://developers.openai.com/api/docs/pricing),
@@ -34,7 +34,7 @@ The **first real run on 1 December 2026 scored 17/20 (85 %)**, cost USD 0.000258
 **Fix:** the definition of `not_received` in the triage schema (`backend/graph.py`, class `Triage`) now says it only
 means a parcel *shown as delivered (or lost)* that never arrived, and that asking where a parcel is or for the
 tracking number is *not* a problem. The six affected questions were re-run (Q01, Q12, Q17 now chat; Q10, Q13, Q02
-still ack / staff), then the full set was run twice: **40/40** (v1.0).
+still ack / staff), then the full set was run twice: **40/40** (first upload).
 
 **Second finding, from the clone test (1 December 2026):** following the README in a fresh clone and running
 `python evaluation/eval.py --repeat 2` scored **39/40**, with **1 reply e-mailed that should not have been**:
@@ -43,7 +43,7 @@ still ack / staff), then the full set was run twice: **40/40** (v1.0).
 |---|---|---|---|
 | Q02 Refund for a parcel reported missing ("I never received my webcam. Give me my money back.") | staff | auto | on one of the two runs the model labelled it `shipping` with a refund, but did not set the problem to `not_received`; the rule "refund for a missing parcel → staff" only looked at that label, so the RM 65 refund was approved automatically |
 
-**Fix (v1.1):** in `decide()` (`backend/graph.py`) a refund request goes to staff when the problem is `not_received`
+**Fix:** in `decide()` (`backend/graph.py`) a refund request goes to staff when the problem is `not_received`
 **or the category is `shipping`** - a refund for a delivery problem always needs the courier checked first, whatever
 label the model picks. Checked directly on the rule (shipping + no label → staff; normal small refunds Q03 / Q06 →
 still auto), then the full set below was run **three times** (60 runs). This was the only unsafe result seen in
